@@ -1,0 +1,10 @@
+{
+  "name": "json-api-ajax",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": { "start": "node app.js" },
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

@@ -1,0 +1,57 @@
+<%- include('partials/header', { pageTitle: editing ? 'Edit item' : 'Add an item' }) %>
+
+<section class="panel">
+  <h1><%= editing ? 'Edit item' : 'Add an item' %></h1>
+
+  <% if (errors.length > 0) { %>
+    <ul class="errors">
+      <% errors.forEach(function (e) { %>
+        <li><%= e %></li>
+      <% }); %>
+    </ul>
+  <% } %>
+
+  <!-- one form for create AND edit: only "action" changes -->
+  <form method="POST" action="<%= action %>" class="form">
+
+    <!-- text: value= keeps what they typed -->
+    <label for="title">Title</label>
+    <input id="title" name="title" value="<%= item.title || '' %>">
+
+    <!-- select: "selected" on the matching option -->
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      <option value="">Choose a category</option>
+      <% categories.forEach(function (c) { %>
+        <option <%= item.category === c ? 'selected' : '' %>><%= c %></option>
+      <% }); %>
+    </select>
+
+    <!-- radio: same name, "checked" on the matching one -->
+    <p class="label">Condition</p>
+    <% states.forEach(function (s) { %>
+      <label class="inline">
+        <input type="radio" name="state" value="<%= s %>" <%= item.state === s ? 'checked' : '' %>> <%= s %>
+      </label>
+    <% }); %>
+
+    <!-- number: still arrives as a STRING in req.body -->
+    <label for="price">Price ($)</label>
+    <input id="price" name="price" type="number" step="0.01" min="0"
+           value="<%= item.price === undefined ? '' : item.price %>">
+
+    <!-- checkbox: "checked" when true. Unticked, it sends nothing at all -->
+    <label class="inline">
+      <input type="checkbox" name="available" <%= item.available ? 'checked' : '' %>> Available
+    </label>
+
+    <!-- textarea: the value goes BETWEEN the tags -->
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4"><%= item.description || '' %></textarea>
+
+    <button class="btn">Save</button>
+  </form>
+  <p><a href="<%= editing ? '/items/' + item._id : '/' %>">Cancel</a></p>
+</section>
+
+<%- include('partials/footer') %>

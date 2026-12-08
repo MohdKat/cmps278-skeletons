@@ -1,0 +1,30 @@
+<%- include('partials/header', { pageTitle: 'Home' }) %>
+
+<section class="panel">
+  <p>You have visited this page <b><%= visits %></b> time(s). (A signed cookie counts this.)</p>
+</section>
+
+<section class="panel">
+  <h2>Your notes</h2>
+  <% if (!username) { %>
+    <p><a href="/login">Log in</a> to keep notes. They live in your session, on the server.</p>
+  <% } else { %>
+    <% if (notes.length === 0) { %>
+      <p class="meta">No notes yet.</p>
+    <% } else { %>
+      <ul>
+        <% notes.forEach(function (n) { %>
+          <li><%= n %></li>
+        <% }); %>
+      </ul>
+    <% } %>
+
+    <form method="POST" action="/notes" class="row">
+      <input name="text" placeholder="A note (1 to 100 characters)">
+      <button class="btn">Add</button>
+    </form>
+    <form method="POST" action="/notes/clear"><button class="link">Clear all notes</button></form>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
