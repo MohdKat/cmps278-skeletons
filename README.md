@@ -10,6 +10,7 @@ To use one, copy its folder and change every line marked `CHANGE`.
 | `03-mysql-crud` | The same app on MySQL (mysql2, `?` placeholders) | Lab 10 |
 | `04-cookies-sessions` | Cookie preference, session login/logout, a per-user list, one-time messages | The practice set |
 | `05-json-api-ajax` | An Express JSON API on a file (fs), and a page that calls it with fetch and with jQuery | Labs 6 and 7 |
+| `06-crud-upload-blank` | 02 with **empty routes** and numbered hints; all the setup and helpers done | Practice: write the routes yourself |
 
 ## Running one
 
