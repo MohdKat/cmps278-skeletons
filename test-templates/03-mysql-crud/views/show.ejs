@@ -1,0 +1,22 @@
+<%- include('partials/header', { pageTitle: item.title }) %>
+
+<article class="panel">
+  <h1><%= item.title %></h1>
+  <p class="meta"><%= item.category %> · <%= item.state %> · $<%= item.price %></p>
+  <p><%= item.available ? 'Available' : 'Not available' %></p>
+  <% if (item.description) { %>
+    <p><%= item.description %></p>
+  <% } %>
+  <p class="meta">Added <%= fmt(item.created_at) %></p>
+
+  <div class="actions">
+    <a class="btn" href="/items/<%= item.id %>/edit">Edit</a>
+    <!-- delete is a POST form: a link (GET) must never change data -->
+    <form method="POST" action="/items/<%= item.id %>/delete" onsubmit="return confirm('Delete this item?');">
+      <button class="btn danger">Delete</button>
+    </form>
+  </div>
+</article>
+<p><a href="/">Back to the list</a></p>
+
+<%- include('partials/footer') %>

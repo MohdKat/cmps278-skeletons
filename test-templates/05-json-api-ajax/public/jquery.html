@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tasks (jQuery)</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="app-jquery.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Tasks <small>jQuery version · <a href="index.html">fetch version</a></small></h1>
+
+    <form id="addForm" class="row">
+      <input id="title" placeholder="New task">
+      <button>Add</button>
+    </form>
+
+    <input id="q" placeholder="Search tasks">
+    <p id="error"></p>
+    <p id="count"></p>
+    <ul id="tasks"></ul>
+    <p class="meta">Click a task to mark it done.</p>
+  </main>
+</body>
+</html>

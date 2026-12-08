@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title><%= pageTitle %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<!-- theme comes from res.locals, set for every request in app.js -->
+<body class="<%= theme %>">
+  <header class="top">
+    <a href="/" class="brand">Cookies &amp; Sessions</a>
+    <nav>
+      <a href="/settings">Settings</a>
+      <% if (username) { %>
+        <span>Hi, <%= username %></span>
+        <form method="POST" action="/logout" class="inline"><button class="link">Log out</button></form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+      <% } %>
+    </nav>
+  </header>
+  <main>
+    <% if (typeof msg !== 'undefined' && msg) { %>
+      <p class="msg"><%= msg %></p>
+    <% } %>

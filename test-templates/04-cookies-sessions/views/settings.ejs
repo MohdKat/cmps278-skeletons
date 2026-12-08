@@ -1,0 +1,17 @@
+<%- include('partials/header', { pageTitle: 'Settings' }) %>
+
+<section class="panel">
+  <h1>Settings</h1>
+  <p class="meta">Saved in a cookie for 30 days. It works without logging in.</p>
+  <form method="POST" action="/settings">
+    <% themes.forEach(function (t) { %>
+      <label class="inline">
+        <input type="radio" name="theme" value="<%= t %>" <%= theme === t ? 'checked' : '' %>> <%= t %>
+      </label>
+    <% }); %>
+    <button class="btn">Save</button>
+  </form>
+  <form method="POST" action="/settings/reset"><button class="link">Reset to default</button></form>
+</section>
+
+<%- include('partials/footer') %>
