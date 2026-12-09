@@ -1,0 +1,63 @@
+<%- include('partials/header', { pageTitle: editing ? 'Edit item' : 'Report an item' }) %>
+
+<section class="panel">
+  <h1><%= editing ? 'Edit report' : 'Report an item' %></h1>
+
+  <% if (errors.length > 0) { %>
+    <ul class="errors">
+      <% errors.forEach(function (e) { %>
+        <li><%= e %></li>
+      <% }); %>
+    </ul>
+  <% } %>
+
+  <!-- one form for create AND edit: only "action" changes -->
+  <form method="POST" action="<%= action %>" enctype='multipart/form-data' class="form">
+
+    <!-- text: value= keeps what they typed -->
+    <label for="title">Title</label>
+    <input id="title" name="title" value="<%= report.title || '' %>">
+
+    <!-- radio: same name, "checked" on the matching one -->
+    <p class="label">Type</p>
+    <% types.forEach(function (t) { %>
+      <label class="inline">
+        <input type="radio" name="type" value="<%= t %>" <%= report.type === t ? 'checked' : '' %>> <%= t %>
+      </label>
+    <% }); %>
+
+    <!-- select: "selected" on the matching option -->
+    <label for="category">Category</label>
+    <select id="category" name="category">
+      <option value="category">Choose a category</option>
+      <% categories.forEach(function (c) { %>
+        <option <%= report.category === c ? 'selected' : '' %>><%= c %></option>
+      <% }); %>
+    </select>
+
+    <label for="location">Location</label>
+    <input id="location" name="location" value="<%= report.location || '' %>">
+
+    <!-- number: still arrives as a STRING in req.body -->
+    <input type="date" name="date" value="<%= report.date || '' %>">
+
+    <!-- textarea: the value goes BETWEEN the tags -->
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="4"><%= report.description || '' %></textarea>
+
+    <label for="email">AUB e-mail</label>
+    <input id="email" name="email" value="<%= report.email || '' %>">
+
+    <label for="photo">Photo</label>
+    <input id="photo" name="photo" type="file" accept="/image/png, /imaage/jpeg">
+    <% if (editing && report.photo) { %>
+      <p class="meta">Current photo, kept if you choose none: </p>
+      <img class="thumb" src="/uploads/<%= report.photo %>" alt="">
+    <% } %>
+
+    <button class="btn">Save</button>
+  </form>
+  <p><a href="<%= editing ? '/items/' + report._id : '/' %>">Cancel</a></p>
+</section>
+
+<%- include('partials/footer') %>

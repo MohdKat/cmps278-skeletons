@@ -1,0 +1,26 @@
+<%- include('partials/header', { pageTitle: report.title }) %>
+
+<article class="panel">
+  <img class="photo" src="/uploads/<%= report.photo %>" alt="<%= report.title %>">
+  <span class="badge"><%= report.type %></span>
+  <% if (report.claimed) { %><span class="badge">Claimed</span> <% } %>
+  <h1><%= report.title %></h1>
+  <p class="meta"><%= report.category %> · <%= report.location %> · <%= report.date %></p>
+
+  <% if(report.description) { %> 
+    <p><%= report.description %></p>
+  <% } %>
+
+  <p>Contact: <%= report.email %></p>
+  <p class="meta">Reported <%= fmt(report.createdAt) %></p>
+
+  <div class="actions">
+    <a class="btn" href="/items/<%= report._id %>/edit">Edit</a>
+    <form method="POST" action="/items/<%= report._id %>/delete" onsubmit="return confirm('Delete this report?');">
+      <button class="btn danger">Delete</button>
+    </form>
+  </div>
+</article>
+<p><a href="/">Back to the list</a></p>
+
+<%- include('partials/footer') %>

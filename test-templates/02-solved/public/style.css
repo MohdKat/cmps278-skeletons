@@ -1,0 +1,36 @@
+/* CHANGE: colours. Everything else can stay. */
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f7; color: #222; }
+a { color: #2d3a8c; }
+
+.top { display: flex; justify-content: space-between; align-items: center;
+       background: #fff; border-bottom: 1px solid #ddd; padding: 12px 24px; }
+.brand { font-weight: 700; text-decoration: none; }
+main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+
+.btn { display: inline-block; background: #2d3a8c; color: #fff; border: 0; border-radius: 6px;
+       padding: 8px 14px; font: inherit; text-decoration: none; cursor: pointer; }
+.btn.danger { background: #c62828; }
+
+.search { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.search input, .search select { padding: 7px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.card, .panel { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+.card h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.meta { color: #666; font-size: 0.9rem; margin: 4px 0; }
+.badge { font-size: 0.75rem; background: #fdecea; color: #a12622; padding: 2px 8px; border-radius: 10px; }
+.empty { color: #666; }
+
+.form label, .form .label { display: block; font-weight: 600; margin: 12px 0 4px; }
+.form label.inline { display: inline-block; font-weight: normal; margin-right: 12px; }
+.form input[type="text"], .form input:not([type]), .form input[type="number"],
+.form select, .form textarea { width: 100%; box-sizing: border-box; padding: 8px;
+       border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.form .btn { margin-top: 14px; }
+.errors { background: #fdecea; color: #a12622; border-radius: 6px; padding: 10px 10px 10px 28px; }
+
+.actions { display: flex; gap: 8px; margin-top: 12px; }
+.actions form { margin: 0; }
+
+.photo { display: block; max-width: 100%; max-height: 360px; border-radius: 8px; margin-bottom: 12px; }
+.thumb { display: block; width: 100%; max-width: 240px; height: 150px; object-fit: cover; border-radius: 6px; }
