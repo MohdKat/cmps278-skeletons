@@ -61,6 +61,9 @@ There are three ways to use it. Pick the one that matches what you're doing:
 | lock past records (no edit, no delete) | `labs/06` | `isPast(r)` + the 403s in STEP 8 |
 | remember a visitor without a login | `labs/06` | the `clientName` cookie, STEP 3 |
 | records that belong to a user | this guide | section 8, "Owners" |
+| a cookie that ends when the browser closes / lasts N days / only one path / signed | `labs/04` | its README, "Cookie options" |
+| switch a cookie from persistent to session (or back), or delete a path-scoped one | `labs/04` | its README, "Switching one kind to another" |
+| keep the login after the browser closes, or a "Remember me" box | `labs/04` | its README, "The session's own cookie" |
 
 In VS Code, **Ctrl+P** opens a file by typing part of its name. **Ctrl+F** inside it finds the text in the right-hand column.
 
