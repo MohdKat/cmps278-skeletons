@@ -158,7 +158,7 @@ app.post('/name/forget', function (req, res) {
 // =====================================================================
 app.get('/', function (req, res) {
   const name = rememberedName(req);
-  res.render('index', { name: name, , today: today(), errors: [], old: {} });
+  res.render('index', { name: name, today: today(), errors: [], old: {} });
 });
 
 // =====================================================================
@@ -166,7 +166,7 @@ app.get('/', function (req, res) {
 // VARIABLE: the fields in the JSON. Keep the shape { area, courts: [{ courtId, slots: [{ time, price, available }] }] }
 // =====================================================================
 app.get('/api/showingss', async function (req, res) {
-  const areas = await showing.find({}).sort({ areaId: 1 });
+  const areas = await Showing.find({}).sort({ areaId: 1 });
   res.json(areas.map(function (a) { return { id: a.areaId, location: a.location, lat: a.lat, lng: a.lng }; }));
 });
 
