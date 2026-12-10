@@ -3,7 +3,7 @@
 ```
 labs/             the answers: complete, working apps (your open-book reference)
 test-templates/   the same apps with the routes emptied (practice)
-examples/         full worked solutions (padel-mysql: the Padel past final on MySQL)
+examples/         full worked solutions (padel-mysql: the Padel past final on MySQL; cinema-mongo: the mock final)
 GUIDE.md          how to use all of it without getting lost: start here
 EXAM-METHOD.md    exam day: how to read the paper, what each keyword means, the build order, AJAX
 ```

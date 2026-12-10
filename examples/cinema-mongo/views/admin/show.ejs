@@ -1,0 +1,38 @@
+<%- include('../partials/header', { pageTitle: s.title }) %>
+
+<h1><%= s.title %></h1>
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+<p class="meta"><%= s.hall %> · <%= s.date %> at <%= s.time %></p>
+
+<p class="actions">
+  <a class="btn" href="/admin/showings/<%= s._id %>/edit">Edit</a>
+  <% if (bookings.length === 0) { %>
+    <form method="POST" action="/admin/showings/<%= s._id %>/delete" class="inline"
+          onsubmit="return confirm('Delete this showing?');">
+      <button class="link danger">Delete</button>
+    </form>
+  <% } else { %>
+    <span class="badge">has bookings: can't be deleted, only the title can change</span>
+  <% } %>
+</p>
+
+<h2>Bookings (<%= bookings.length %>)</h2>
+<% if (bookings.length === 0) { %>
+  <p class="meta">No bookings yet.</p>
+<% } else { %>
+  <table class="table">
+    <tr><th>#</th><th>Email</th><th>Seats</th><th>Children</th><th>Total</th></tr>
+    <% bookings.forEach(function (b) { %>
+      <tr>
+        <td><%= String(b._id).slice(-6) %></td>
+        <td><%= b.email %></td>
+        <td><%= b.seats.join(', ') %></td>
+        <td><%= b.children %></td>
+        <td>$<%= Number(b.total).toFixed(2) %></td>
+      </tr>
+    <% }); %>
+  </table>
+<% } %>
+<p><a href="/admin">All showings</a></p>
+
+<%- include('../partials/footer') %>

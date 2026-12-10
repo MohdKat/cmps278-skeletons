@@ -24,6 +24,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 const path = require('path');
+const { setTraceSigInt } = require('util');
 
 const app = express();
 const MONGO_URL = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/booking';
@@ -42,34 +43,34 @@ app.use(cookieParser());
 //   "Booking main" + "Booking details"   -> Reservation (slots = the details)
 //   e.g. cinema: Area = hall, courts = screens, slots = seats
 // =====================================================================
-const Area = mongoose.model('Area', new mongoose.Schema({
-  areaId: Number,               // the "ID (int)" of the spec
-  location: String,             // what is shown on the map and in the lists
-  lat: Number,                  // the map marker
-  lng: Number,
-  courts: [Number]              // VARIABLE: the bookable units of this place
+const Showing = mongoose.model('Showing', new mongoose.Schema({               // the "ID (int)" of the spec
+  title: String,             // what is shown on the map and in the lists
+  hall: String,                  // the map marker
+  date: String,
+  time: String,              // VARIABLE: the bookable units of this place
 }));
 
-const Reservation = mongoose.model('Reservation', new mongoose.Schema({
-  clientName: String,
-  date: String,                 // "2026-12-11": what <input type="date"> sends, no time-zone trouble
-  persons: Number,              // VARIABLE: the quantity the price is multiplied by
-  total: Number,                // computed by the SERVER (STEP 7), never taken from the browser
-  slots: [{ courtId: Number, location: String, time: String }],   // VARIABLE: what was booked
-  createdAt: { type: Date, default: Date.now }
+const Booking = mongoose.model('Booking', new mongoose.Schema({
+  booking_id: Number,
+  showing_id: Number,                 // "2026-12-11": what <input type="date"> sends, no time-zone trouble
+  email: String,              // VARIABLE: the quantity the price is multiplied by
+  children: Number,
+  total: Number,  
+  seats: [String],           // VARIABLE: what was booked
 }));
+
 
 // STEP 1 (cont.) - seed the places the first time. VARIABLE: the data of your exam
 async function seedIfEmpty() {
-  if (await Area.countDocuments({}) > 0) return;
-  const areas = [
-    { areaId: 1, location: 'Beirut - Hamra',    lat: 33.8959, lng: 35.4784, courts: [1] },
-    { areaId: 2, location: 'Jounieh - Kaslik',  lat: 33.9800, lng: 35.6178, courts: [2] },
-    { areaId: 3, location: 'Byblos - Old Port', lat: 34.1210, lng: 35.6440, courts: [3] },
-    { areaId: 4, location: 'Tripoli - El Mina', lat: 34.4500, lng: 35.8160, courts: [4] }
+  if (await Showing.countDocuments({}) > 0) return;
+  const showings = [
+    { title: "Angry Birds 1", hall: 'ABC-Verdun',  date: '2026-11-12', time: '20:00'},
+    { title: "Angry Birds 2", hall: 'ABC-Achrafieh',  date: '2026-11-12', time: '20:00'},
+    { title: "Angry Birds 3", hall: 'ABC-dbayye',  date: '2026-11-12', time: '20:00'},
+    { title: "Manzil al sayyed ibrahim el mohtaram", hall: 'CityCentre',  date: '2026-11-26', time: '18:00'},
   ];
-  for (const a of areas) await Area.create(a);
-  console.log('Seeded 4 play areas');
+  for (const s of showings) await Showing.create(s);
+  console.log('Seeded 4 Showings');
 }
 
 // =====================================================================
@@ -91,43 +92,44 @@ function isValidDate(s) {
   return !isNaN(d) && d.toISOString().slice(0, 10) === s;      // rejects 2026-02-31
 }
 
-function isWeekend(dateStr) {
+function isFriSat(dateStr) {
   const day = new Date(dateStr + 'T00:00:00').getDay();      // 0 = Sunday, 6 = Saturday
-  return day === 0 || day === 6;
+  return day === 5 || day === 6;
 }
 
 // VARIABLE: every 30-minute slot of that day: 09:00-21:00 on weekdays, 09:00-01:00 on weekends
 // (minutes after midnight are counted past 24:00, so 00:30 on a weekend night is 24:30)
-function scheduleFor(dateStr) {
-  const slots = [];
-  const end = isWeekend(dateStr) ? 25 * 60 : 21 * 60;
-  for (let m = 9 * 60; m < end; m += 30) {
-    slots.push({ time: String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'), minutes: m });
-  }
-  return slots;
+function seatsFor() {
+  const seats = [];
+  for(const row of ['A', 'B', 'C', 'D', 'E'])
+    for (let i = 1; i <= 8; i++) seats.push(row + i);
+  
+  return seats;
 }
 
 // VARIABLE: the price table of the spec (here per person per HOUR)
-function hourlyRate(dateStr, time) {
-  const h = parseInt(time, 10);
-  if (!isWeekend(dateStr)) return h < 16 ? 8 : 12;         // 9AM-4PM $8, 4PM-9PM $12
-  return (h >= 9 && h < 16) ? 12 : 15;                      // 9AM-4PM $12, 4PM-1AM $15
+function seatPrice(dateStr, time) {
+  const base = (seat[0] === 'A' || seat[0] === 'B') ? 6 : 8;
+  return isFriSat(dateStr) ? base + 2 : base;                      // 9AM-4PM $12, 4PM-1AM $15
 }
 
 // VARIABLE: the price of ONE option for ONE person (a slot is 30 minutes = half an hour)
-function slotPrice(dateStr, time) {
-  return hourlyRate(dateStr, time) / 2;
+async function takenSeats(seats) {
+  const bookings = await Booking.find({showingId: showingId});
+  const taken = new Set();
+  bookings.forEach(b => b.seats.forEach(s => taken.add(s)));
+  return taken;
 }
 
-// a slot of today that has already started can no longer be booked
+/* // a slot of today that has already started can no longer be booked
 function hasStarted(dateStr, minutes) {
   if (dateStr !== today()) return false;
   const now = new Date();
   return minutes < now.getHours() * 60 + now.getMinutes();
-}
+} */
 
 // every "courtId|time" already booked on that date (the availability check)
-async function takenOn(dateStr) {
+async function takenSeats(showingId) {
   const reservations = await Reservation.find({ date: dateStr });
   const taken = new Set();
   reservations.forEach(function (r) {
@@ -156,22 +158,22 @@ app.post('/name/forget', function (req, res) {
 // =====================================================================
 app.get('/', function (req, res) {
   const name = rememberedName(req);
-  res.render('index', { name: name, welcome: name !== '', today: today(), errors: [], old: {} });
+  res.render('index', { name: name, , today: today(), errors: [], old: {} });
 });
 
 // =====================================================================
 // STEP 5 - THE JSON ROUTES (AJAX): the server only sends DATA; booking.js builds the HTML
 // VARIABLE: the fields in the JSON. Keep the shape { area, courts: [{ courtId, slots: [{ time, price, available }] }] }
 // =====================================================================
-app.get('/api/areas', async function (req, res) {
-  const areas = await Area.find({}).sort({ areaId: 1 });
+app.get('/api/showingss', async function (req, res) {
+  const areas = await showing.find({}).sort({ areaId: 1 });
   res.json(areas.map(function (a) { return { id: a.areaId, location: a.location, lat: a.lat, lng: a.lng }; }));
 });
 
 app.get('/api/areas/:id/slots', async function (req, res) {
   const date = req.query.date;
   if (!isValidDate(date) || date < today()) return res.status(400).json({ error: 'Choose a date from today on.' });
-  const area = await Area.findOne({ areaId: Number(req.params.id) });
+  const area = await Showing.findOne({ areaId: Number(req.params.id) });
   if (!area) return res.status(404).json({ error: 'Unknown play area.' });
   const taken = await takenOn(date);
   res.json({

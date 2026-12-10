@@ -1,0 +1,33 @@
+<%- include('../partials/header', { pageTitle: 'Showings' }) %>
+
+<h1>Showings</h1>
+<% if (message) { %><p class="msg"><%= message %></p><% } %>
+<p><a class="btn" href="/admin/showings/new">New showing</a></p>
+
+<% if (list.length === 0) { %>
+  <p class="meta">No showings yet.</p>
+<% } else { %>
+  <table class="table">
+    <tr><th>Title</th><th>Hall</th><th>Date</th><th>Time</th><th>Bookings</th><th></th></tr>
+    <% list.forEach(function (s) { %>
+      <tr>
+        <td><a href="/admin/showings/<%= s._id %>"><%= s.title %></a></td>
+        <td><%= s.hall %></td>
+        <td><%= s.date %></td>
+        <td><%= s.time %></td>
+        <td><%= counts[s._id] %><% if (counts[s._id] > 0) { %> <span class="badge">locked</span><% } %></td>
+        <td class="actions">
+          <a href="/admin/showings/<%= s._id %>/edit">Edit</a>
+          <% if (counts[s._id] === 0) { %>
+            <form method="POST" action="/admin/showings/<%= s._id %>/delete" class="inline"
+                  onsubmit="return confirm('Delete this showing?');">
+              <button class="link danger">Delete</button>
+            </form>
+          <% } %>
+        </td>
+      </tr>
+    <% }); %>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

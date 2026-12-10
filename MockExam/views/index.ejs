@@ -1,0 +1,58 @@
+<%- include('partials/header', { pageTitle: 'Book a court' }) %>
+
+<!-- STEP 3: the welcome back, from the clientName cookie -->
+<% if (welcome) { %>
+  <section class="panel welcome">
+    <p>Welcome back, <b><%= name %></b>!</p>
+    <form method="POST" action="/name/forget" class="inline">
+      <button class="link">Not you? Use another name</button>
+    </form>
+  </section>
+<% } %>
+
+<% if (errors.length > 0) { %>
+  <ul class="errors">
+    <% errors.forEach(function (e) { %>
+      <li><%= e %></li>
+    <% }); %>
+  </ul>
+<% } %>
+
+<!-- STEP 4: the whole booking is ONE form posted to /reservations (STEP 7).
+     booking.js (STEP 6) needs these ids: #date #persons #map #areas #area-info #courts #total #confirm
+     VARIABLE: the headings, the fields (keep their name= in step with STEP 7) -->
+<form method="POST" action="/reservations" id="booking" class="panel">
+  <div class="row">
+    <label>Full name
+      <input name="name" id="name" value="<%= old.name || name %>">
+    </label>
+    <label>Date
+      <input type="date" name="date" id="date" min="<%= today %>" value="<%= old.date || today %>">
+    </label>
+  </div>
+
+  <h2>1. Choose a play area on the map</h2>
+  <div id="map"></div>
+  <div id="areas" class="areas"><!-- buttons, one per area (also works if the map fails) --></div>
+
+  <h2>2. Choose your time slots <small class="meta">30 minutes each, price per person</small></h2>
+  <p id="area-info" class="meta">No play area chosen yet.</p>
+  <div id="courts"></div>
+
+  <h2>3. How many persons?</h2>
+  <div class="row">
+    <label>Persons
+      <input type="number" name="persons" id="persons" min="1" max="8" value="<%= old.persons || 4 %>">
+    </label>
+    <p class="total">Total: <b id="total">$0.00</b></p>
+  </div>
+
+  <button class="btn" id="confirm" disabled>Confirm the reservation</button>
+</form>
+
+<!-- STEP 6b: the map library (Leaflet: no key). Google Maps version: see the bottom of booking.js -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/booking.js"></script>
+
+<%- include('partials/footer') %>

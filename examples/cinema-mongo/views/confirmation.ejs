@@ -1,0 +1,10 @@
+<%- include('partials/header', { pageTitle: 'Booking confirmed' }) %>
+<section class="panel">
+  <h1>Booking confirmed</h1>
+  <p>Booking number <b><%= String(b._id).slice(-6) %></b>, sent to <b><%= b.email %></b>.</p>
+  <% if (s) { %><p class="meta"><%= s.title %> · <%= s.hall %> · <%= s.date %> at <%= s.time %></p><% } %>
+  <p>Seats: <b><%= b.seats.join(', ') %></b><% if (b.children > 0) { %> (<%= b.children %> child ticket<%= b.children > 1 ? 's' : '' %>)<% } %></p>
+  <p class="total">Total: <b>$<%= Number(b.total).toFixed(2) %></b></p>
+  <p><a href="/">Book more tickets</a></p>
+</section>
+<%- include('partials/footer') %>

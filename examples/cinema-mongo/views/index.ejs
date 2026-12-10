@@ -1,0 +1,53 @@
+<%- include('partials/header', { pageTitle: 'Buy tickets' }) %>
+
+<!-- STEP 3: the saved email (requirement 5) -->
+<% if (email) { %>
+  <section class="panel welcome">
+    <p>Welcome back, <b><%= email %></b>!</p>
+    <form method="POST" action="/email/forget" class="inline">
+      <button class="link">Not you? Clear the email</button>
+    </form>
+  </section>
+<% } %>
+
+<% if (errors.length > 0) { %>
+  <ul class="errors">
+    <% errors.forEach(function (e) { %><li><%= e %></li><% }); %>
+  </ul>
+<% } %>
+
+<!-- STEP 4: ONE form posted to /bookings. booking.js fills #seats and the hidden showingId. -->
+<form method="POST" action="/bookings" id="booking" class="panel" data-selected="<%= old.showingId || '' %>">
+  <h2>1. Choose a showing</h2>
+  <% if (showings.length === 0) { %>
+    <p class="meta">No upcoming showings.</p>
+  <% } %>
+  <div class="showings">
+    <% showings.forEach(function (s) { %>
+      <button type="button" class="showing-btn" data-id="<%= s._id %>">
+        <b><%= s.title %></b> · <%= s.hall %> · <%= s.date %> at <%= s.time %>
+      </button>
+    <% }); %>
+  </div>
+  <input type="hidden" name="showingId" id="showingId" value="<%= old.showingId || '' %>">
+
+  <h2>2. Choose your seats</h2>
+  <p id="showing-info" class="meta">No showing chosen yet.</p>
+  <div id="seats"></div>
+
+  <h2>3. Your details</h2>
+  <div class="row">
+    <label>Email
+      <input type="email" name="email" id="email" value="<%= old.email || email %>">
+    </label>
+    <label>Children (each $3 cheaper)
+      <input type="number" name="children" id="children" min="0" value="<%= old.children || 0 %>">
+    </label>
+    <p class="total">Total: <b id="total">$0.00</b></p>
+  </div>
+
+  <button class="btn" id="confirm" disabled>Confirm the booking</button>
+</form>
+
+<script src="/booking.js"></script>
+<%- include('partials/footer') %>

@@ -1,0 +1,28 @@
+<%- include('../partials/header', { pageTitle: editing ? 'Edit showing' : 'New showing' }) %>
+
+<h1><%= editing ? 'Edit showing' : 'New showing' %></h1>
+<% if (errors.locked) { %><p class="error"><%= errors.locked %></p><% } %>
+<% if (locked) { %><p class="msg">This showing has bookings: only its title can be changed.</p><% } %>
+
+<form method="POST" action="<%= editing ? '/admin/showings/' + editing._id + '/edit' : '/admin/showings' %>" class="panel form">
+  <label>Title
+    <input name="title" value="<%= values.title %>">
+    <% if (errors.title) { %><span class="error"><%= errors.title %></span><% } %>
+  </label>
+  <label>Hall
+    <input name="hall" value="<%= values.hall %>" <%= locked ? 'disabled' : '' %>>
+    <% if (errors.hall) { %><span class="error"><%= errors.hall %></span><% } %>
+  </label>
+  <label>Date
+    <input type="date" name="date" value="<%= values.date %>" <%= locked ? 'disabled' : '' %>>
+    <% if (errors.date) { %><span class="error"><%= errors.date %></span><% } %>
+  </label>
+  <label>Time
+    <input type="time" name="time" value="<%= values.time %>" <%= locked ? 'disabled' : '' %>>
+    <% if (errors.time) { %><span class="error"><%= errors.time %></span><% } %>
+  </label>
+  <button class="btn"><%= editing ? 'Save' : 'Create' %></button>
+  <a href="<%= editing ? '/admin/showings/' + editing._id : '/admin' %>">Cancel</a>
+</form>
+
+<%- include('../partials/footer') %>
