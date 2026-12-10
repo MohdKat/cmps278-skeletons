@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>My orders</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <%- include('header') %>
+  <main>
+    <% if (msg) { %><p class="msg"><%= msg %></p><% } %>
+    <h1>My orders</h1>
+    <% if (orders.length === 0) { %>
+      <p>No orders yet.</p>
+    <% } else { %>
+      <ul>
+        <% orders.forEach(function (o) { %>
+          <li>Order #<%= o.number %> (<%= o.time %>): <%= o.items %> &mdash; <strong>$<%= o.total %></strong></li>
+        <% }); %>
+      </ul>
+    <% } %>
+  </main>
+</body>
+</html>

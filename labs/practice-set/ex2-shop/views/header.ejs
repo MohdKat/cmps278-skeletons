@@ -1,0 +1,15 @@
+<header>
+  <div>
+    <a href="/">Products</a>
+    <a href="/cart">Cart (<%= cartCount %>)</a>
+    <a href="/orders">My orders</a>
+  </div>
+  <div>
+    <% if (username) { %>
+      Logged in as <strong><%= username %></strong>
+      <form action="/logout" method="POST"><button type="submit">Log out</button></form>
+    <% } else { %>
+      <a href="/login">Log in</a>
+    <% } %>
+  </div>
+</header>

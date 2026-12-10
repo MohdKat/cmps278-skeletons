@@ -1,0 +1,13 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 0 20px;
+  color: #222;
+}
+form { margin: 8px 0; }
+input[type=number] { width: 80px; }
+.win { color: #1e8449; font-weight: bold; }
+.lose { color: #c0392b; font-weight: bold; }
+.hint { color: #a04000; }
+.stats { color: #555; border-top: 1px solid #ddd; padding-top: 8px; }

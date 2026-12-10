@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>AUB Store</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <%- include('header') %>
+  <main>
+    <% if (msg) { %><p class="msg"><%= msg %></p><% } %>
+    <h1>AUB Store</h1>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <table>
+      <tr><th>Product</th><th>Price</th><th></th></tr>
+      <% for (const id in products) { %>
+        <tr>
+          <td><%= products[id].name %></td>
+          <td>$<%= products[id].price %></td>
+          <td>
+            <form action="/cart/add" method="POST">
+              <input type="hidden" name="id" value="<%= id %>">
+              <input type="number" name="qty" value="1" min="1" max="10">
+              <button type="submit">Add to cart</button>
+            </form>
+          </td>
+        </tr>
+      <% } %>
+    </table>
+  </main>
+</body>
+</html>

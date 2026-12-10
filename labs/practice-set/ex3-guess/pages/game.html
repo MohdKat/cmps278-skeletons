@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Number</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Guess the Number</h1>
+  <p>I am thinking of a number between 1 and 100.</p>
+
+  <!-- messages: class "hint" (too low / too high), "win" or "lose" -->
+  <p class="hint">37 is too low.</p>
+  <!-- <p class="win">Correct! 42 in 5 guess(es).</p> -->
+  <!-- <p class="lose">Out of guesses! The number was 42.</p> -->
+
+  <!-- Part B only -->
+  <p>Your guesses: 50, 25, 37</p>
+
+  <!-- while the game is not over -->
+  <p>Attempts left: 7</p>   <!-- Part B only -->
+  <form action="/guess" method="POST">
+    <input type="number" name="guess" min="1" max="100" required autofocus>
+    <button type="submit">Guess</button>
+  </form>
+  <form action="/give-up" method="POST"><button type="submit">Give up</button></form>   <!-- Part B only -->
+
+  <!-- when the game is over, instead of the forms above: -->
+  <!-- <form action="/new" method="POST"><button type="submit">New game</button></form> -->
+
+  <!-- Part B only -->
+  <p class="stats">Games played this session: 2 &middot; Best score: 5 guess(es)</p>
+</body>
+</html>

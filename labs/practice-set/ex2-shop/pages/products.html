@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AUB Store</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <a href="/">Products</a>
+      <a href="/cart">Cart (0)</a>
+      <a href="/orders">My orders</a>
+    </div>
+    <div>
+      <!-- when logged in: -->
+      <!-- Logged in as <strong>faysal_1</strong>
+      <form action="/logout" method="POST"><button type="submit">Log out</button></form> -->
+      <a href="/login">Log in</a>
+    </div>
+  </header>
+  <main>
+    <!-- a message shown once, e.g. after adding to the cart -->
+    <p class="msg">Added 2 x AUB Hoodie.</p>
+    <h1>AUB Store</h1>
+    <!-- only when the product or quantity is not valid -->
+    <p class="error">Invalid product or quantity.</p>
+    <table>
+      <tr><th>Product</th><th>Price</th><th></th></tr>
+      <!-- one row per product -->
+      <tr>
+        <td>AUB Hoodie</td>
+        <td>$35</td>
+        <td>
+          <form action="/cart/add" method="POST">
+            <input type="hidden" name="id" value="hoodie">
+            <input type="number" name="qty" value="1" min="1" max="10">
+            <button type="submit">Add to cart</button>
+          </form>
+        </td>
+      </tr>
+      <tr>
+        <td>AUB Mug</td>
+        <td>$12</td>
+        <td>
+          <form action="/cart/add" method="POST">
+            <input type="hidden" name="id" value="mug">
+            <input type="number" name="qty" value="1" min="1" max="10">
+            <button type="submit">Add to cart</button>
+          </form>
+        </td>
+      </tr>
+    </table>
+  </main>
+</body>
+</html>

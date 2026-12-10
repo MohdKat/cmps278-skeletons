@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guess the Number</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Guess the Number</h1>
+  <p>I am thinking of a number between 1 and 100.</p>
+
+  <% if (msg) { %><p class="<%= msgClass %>"><%= msg %></p><% } %>
+
+  <% if (partB && guesses.length > 0) { %><p>Your guesses: <%= guesses.join(', ') %></p><% } %>
+
+  <% if (!over) { %>
+    <% if (partB) { %><p>Attempts left: <%= attemptsLeft %></p><% } %>
+    <form action="/guess" method="POST">
+      <input type="number" name="guess" min="1" max="100" required autofocus>
+      <button type="submit">Guess</button>
+    </form>
+    <% if (partB) { %><form action="/give-up" method="POST"><button type="submit">Give up</button></form><% } %>
+  <% } else { %>
+    <form action="/new" method="POST"><button type="submit">New game</button></form>
+  <% } %>
+
+  <% if (partB) { %>
+    <p class="stats">Games played this session: <%= played %> &middot;
+      Best score: <%= best ? best + ' guess(es)' : 'none yet' %></p>
+  <% } %>
+</body>
+</html>

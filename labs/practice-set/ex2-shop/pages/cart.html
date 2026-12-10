@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your cart</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <a href="/">Products</a>
+      <a href="/cart">Cart (3)</a>
+      <a href="/orders">My orders</a>
+    </div>
+    <div>
+      <!-- when logged out: <a href="/login">Log in</a> -->
+      Logged in as <strong>faysal_1</strong>
+      <form action="/logout" method="POST"><button type="submit">Log out</button></form>
+    </div>
+  </header>
+  <main>
+    <h1>Your cart</h1>
+    <!-- when the cart is empty, only: <p>Your cart is empty.</p> -->
+    <table>
+      <tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
+      <!-- one row per product in the cart -->
+      <tr>
+        <td>AUB Hoodie</td>
+        <td>$35</td>
+        <td>3</td>
+        <td>$105</td>
+        <td>
+          <form action="/cart/remove" method="POST">
+            <input type="hidden" name="id" value="hoodie">
+            <button type="submit">Remove</button>
+          </form>
+        </td>
+      </tr>
+      <tr><th colspan="3">Total</th><th>$105</th><th></th></tr>
+    </table>
+    <div class="actions">
+      <form action="/cart/empty" method="POST"><button type="submit">Empty cart</button></form>
+      <form action="/checkout" method="POST"><button type="submit">Checkout</button></form>
+    </div>
+  </main>
+</body>
+</html>

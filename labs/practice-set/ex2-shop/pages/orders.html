@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My orders</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <a href="/">Products</a>
+      <a href="/cart">Cart (3)</a>
+      <a href="/orders">My orders</a>
+    </div>
+    <div>
+      <!-- when logged out: <a href="/login">Log in</a> -->
+      Logged in as <strong>faysal_1</strong>
+      <form action="/logout" method="POST"><button type="submit">Log out</button></form>
+    </div>
+  </header>
+  <main>
+    <!-- a message shown once, after checkout -->
+    <p class="msg">Order #2 placed. Total: $24.</p>
+    <h1>My orders</h1>
+    <!-- when there are none: <p>No orders yet.</p> -->
+    <ul>
+      <li>Order #1 (03/12/2026, 10:15:02): 3 x AUB Hoodie, 1 x AUB Mug &mdash; <strong>$117</strong></li>
+      <li>Order #2 (03/12/2026, 10:21:40): 4 x AUB Notebook &mdash; <strong>$24</strong></li>
+    </ul>
+  </main>
+</body>
+</html>

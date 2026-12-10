@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="<%= p.theme %> <%= p.size %>">
+  <header>
+    <a href="/">Home</a>
+    <a href="/settings">Settings</a>
+  </header>
+  <main>
+    <h1>Settings</h1>
+
+    <% if (showTip) { %>
+      <div class="tip">
+        Tip: your settings are stored in cookies on your computer, not on the server.
+        <form action="/settings/dismiss-tip" method="POST"><button type="submit">Dismiss</button></form>
+      </div>
+    <% } %>
+
+    <% if (error) { %><p class="error">Please choose valid settings.</p><% } %>
+
+    <form action="/settings" method="POST">
+      <p>
+        <label class="field" for="theme">Theme</label>
+        <select id="theme" name="theme">
+          <% ['light', 'dark'].forEach(function (v) { %>
+            <option value="<%= v %>" <%= p.theme === v ? 'selected' : '' %>><%= v %></option>
+          <% }); %>
+        </select>
+      </p>
+      <p>
+        <label class="field" for="size">Text size</label>
+        <select id="size" name="size">
+          <% ['small', 'medium', 'large'].forEach(function (v) { %>
+            <option value="<%= v %>" <%= p.size === v ? 'selected' : '' %>><%= v %></option>
+          <% }); %>
+        </select>
+      </p>
+      <p>
+        <label class="field" for="lang">Language</label>
+        <select id="lang" name="lang">
+          <% ['en', 'fr', 'ar'].forEach(function (v) { %>
+            <option value="<%= v %>" <%= p.lang === v ? 'selected' : '' %>><%= v %></option>
+          <% }); %>
+        </select>
+      </p>
+      <p>
+        <label class="field">Remember them</label>
+        <label><input type="radio" name="remember" value="session" <%= remember === 'session' ? 'checked' : '' %>> for this browser session only</label>
+        <label><input type="radio" name="remember" value="30days" <%= remember === '30days' ? 'checked' : '' %>> for 30 days</label>
+      </p>
+      <p><button type="submit">Save</button></p>
+    </form>
+
+    <form action="/settings/reset" method="POST">
+      <button type="submit">Reset to defaults</button>
+    </form>
+  </main>
+</body>
+</html>
