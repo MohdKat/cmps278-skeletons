@@ -1,0 +1,27 @@
+<%- include('partials/header', { pageTitle: 'Your pets' }) %>
+
+<h1>Your pets</h1>
+<p class="meta"><%= pets.length %> pet(s)</p>
+
+<% if (pets.length === 0) { %>
+  <p class="empty">No pets yet. <a href="/pets/new">Adopt one</a>.</p>
+<% } %>
+
+<div class="grid">
+  <% pets.forEach(function (pet) { %>
+    <article class="card">
+      <div class="emoji"><%= EMOJI[pet.species] %></div>
+      <h2><%= pet.name %></h2>
+      <p class="meta"><%= pet.species %> · <%= mood(pet) %></p>
+      <p class="need">Hunger <%= pet.hunger %></p>
+      <progress value="<%= pet.hunger %>" max="100"></progress>
+      <p class="need">Energy <%= pet.energy %></p>
+      <progress value="<%= pet.energy %>" max="100"></progress>
+      <p class="need">Happiness <%= pet.happiness %></p>
+      <progress value="<%= pet.happiness %>" max="100"></progress>
+      <p><a class="btn" href="/pets/<%= pet.id %>">Visit</a></p>
+    </article>
+  <% }); %>
+</div>
+
+<%- include('partials/footer') %>

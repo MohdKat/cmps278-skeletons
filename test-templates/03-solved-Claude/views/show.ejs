@@ -1,0 +1,42 @@
+<%- include('partials/header', { pageTitle: pet.name }) %>
+
+<!-- data-id tells public/live.js which pet to refresh -->
+<section class="panel" id="pet" data-id="<%= pet.id %>">
+  <div class="emoji big"><%= EMOJI[pet.species] %></div>
+  <h1><%= pet.name %></h1>
+  <p class="meta"><%= pet.species %> · Mood: <span id="mood"><%= mood(pet) %></span></p>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <p class="need">Hunger <span id="hunger-num"><%= pet.hunger %></span></p>
+  <progress id="hunger" value="<%= pet.hunger %>" max="100"></progress>
+  <p class="need">Energy <span id="energy-num"><%= pet.energy %></span></p>
+  <progress id="energy" value="<%= pet.energy %>" max="100"></progress>
+  <p class="need">Happiness <span id="happiness-num"><%= pet.happiness %></span></p>
+  <progress id="happiness" value="<%= pet.happiness %>" max="100"></progress>
+
+  <p class="meta">Hunger rises by 2 points per minute. Energy and happiness fall by 1. They keep changing while the site is closed.</p>
+
+  <h2>Care for <%= pet.name %></h2>
+  <div class="actions">
+    <form method="POST" action="/pets/<%= pet.id %>/feed"><button class="btn">Feed</button></form>
+    <form method="POST" action="/pets/<%= pet.id %>/play"><button class="btn">Play</button></form>
+    <form method="POST" action="/pets/<%= pet.id %>/rest"><button class="btn">Rest</button></form>
+    <form method="POST" action="/pets/<%= pet.id %>/release" onsubmit="return confirm('Release <%= pet.name %>? This cannot be undone.');">
+      <button class="btn danger">Release pet</button>
+    </form>
+  </div>
+
+  <h2>Recent activity</h2>
+  <table class="history">
+    <% activities.forEach(function (a) { %>
+      <tr><td><%= a.action %></td><td class="meta"><%= fmt(a.created_at) %></td></tr>
+    <% }); %>
+  </table>
+</section>
+<p><a href="/">Back to all pets</a></p>
+
+<script src="/live.js"></script>
+<%- include('partials/footer') %>

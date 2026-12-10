@@ -1,0 +1,31 @@
+<%- include('partials/header', { pageTitle: 'Adopt a pet' }) %>
+
+<section class="panel">
+  <h1>Adopt a pet</h1>
+
+  <% if (errors.length > 0) { %>
+    <ul class="errors">
+      <% errors.forEach(function (e) { %>
+        <li><%= e %></li>
+      <% }); %>
+    </ul>
+  <% } %>
+
+  <form method="POST" action="/pets" class="form">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="<%= pet.name || '' %>">
+
+    <label for="species">Species</label>
+    <select id="species" name="species">
+      <option value="">Choose a species</option>
+      <% species.forEach(function (s) { %>
+        <option value="<%= s %>" <%= pet.species === s ? 'selected' : '' %>><%= EMOJI[s] %> <%= s %></option>
+      <% }); %>
+    </select>
+
+    <button class="btn">Adopt</button>
+  </form>
+  <p><a href="/">Cancel</a></p>
+</section>
+
+<%- include('partials/footer') %>

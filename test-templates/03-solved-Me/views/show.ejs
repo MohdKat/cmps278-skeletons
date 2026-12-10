@@ -1,0 +1,41 @@
+<%- include('partials/header', { pageTitle: pet.name }) %>
+
+<div>
+  <div class="card">
+    <!-- Here we are supposed to put the species picture -->
+    <% species.forEach(function (s) { %> 
+      <% if (s === pet.species) { %> 
+        <!-- Here you would put the picture corresponding to the species-->
+      <% } %>
+    <% }); %>
+
+    <h2 class="name"><%= pet.name %></h2>
+    <p class="mood"><%= mood %></p>
+    <label for="file">Download progress:</label>
+    <progress id="Hunger" value="<%= pet.hunger %>" max="100"> <%= pet.hunger %>% </progress>
+    <progress id="Energy" value="<%= pet.energy %>" max="100"> <%= pet.energy %>% </progress>
+    <progress id="Happiness" value="<%= pet.happiness %>" max="100"> <%= pet.happiness %>% </progress>
+
+    <p>Hunger rises by 2 points per minute. Energy and Happiness fall by 1. Needs continue changing while their website are closed.</p>
+
+  </div>
+
+  <div>
+    <div id="Caring">
+      <h3>Care for <%= pet.name %></h3>
+      <form method="POST" action="/pets/<%= pet.id %>/feed"><button class="btn">Feed</button></form>
+      <form method="POST" action="/pets/<%= pet.id %>/play"><button class="btn">Play</button></form>
+      <form method="POST" action="/pets/<%= pet.id %>/rest"><button class="btn">Rest</button></form>
+    </div>
+    <!-- It was a better design to make the last div a table now that I think about it but we are on a time crunch-->
+    <table>
+      <% activities.forEach(function (a) { %>
+        <tr><td><%= a.action %></td><td><%= fmt(Number(a.created_at)) %></td></tr>
+      <% }); %>
+    </table>
+    <form method="POST" action="/pets/<%= pet.id %>/release" onsubmit="return confirm('Release <%= pet.name %>?');">
+      <button class="btn danger">Release pet</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>
