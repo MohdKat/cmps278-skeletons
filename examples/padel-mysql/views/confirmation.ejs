@@ -1,0 +1,17 @@
+<%- include('partials/header', { pageTitle: 'Reservation confirmed' }) %>
+
+<section class="panel">
+  <h1>Reservation confirmed</h1>
+  <p>Thank you, <b><%= r.client_name %></b>. Reservation number <b><%= r.id %></b>.</p>
+  <p class="meta"><%= r.reservation_date %> · <%= r.persons %> person(s)</p>
+  <table class="table">
+    <tr><th>Play area</th><th>Court</th><th>Time</th></tr>
+    <% r.details.forEach(function (d) { %>
+      <tr><td><%= d.location %></td><td><%= d.court_id %></td><td><%= d.slot %></td></tr>
+    <% }); %>
+  </table>
+  <p class="total">Total: <b>$<%= Number(r.total).toFixed(2) %></b> (pay at the court)</p>
+  <p><a href="/">Book another court</a></p>
+</section>
+
+<%- include('partials/footer') %>

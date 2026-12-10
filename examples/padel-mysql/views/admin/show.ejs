@@ -1,0 +1,27 @@
+<%- include('../partials/header', { pageTitle: 'Reservation ' + r.id }) %>
+
+<section class="panel">
+  <h1>Reservation <%= r.id %> <% if (r.past) { %><span class="badge">past</span><% } %></h1>
+  <% if (error) { %><p class="error"><%= error %></p><% } %>
+  <p><b><%= r.client_name %></b> · <%= r.reservation_date %> · <%= r.persons %> person(s) · $<%= Number(r.total).toFixed(2) %></p>
+  <table class="table">
+    <tr><th>Play area</th><th>Court</th><th>Time</th></tr>
+    <% r.details.forEach(function (d) { %>
+      <tr><td><%= d.location %></td><td><%= d.court_id %></td><td><%= d.slot %></td></tr>
+    <% }); %>
+  </table>
+  <% if (!r.past) { %>
+    <div class="actions">
+      <a class="btn" href="/admin/reservations/<%= r.id %>/edit">Edit</a>
+      <form method="POST" action="/admin/reservations/<%= r.id %>/delete" class="inline"
+            onsubmit="return confirm('Delete reservation <%= r.id %>?');">
+        <button class="btn danger">Delete</button>
+      </form>
+    </div>
+  <% } else { %>
+    <p class="meta">Past reservations can be neither updated nor deleted.</p>
+  <% } %>
+</section>
+<p><a href="/admin">Back to all reservations</a></p>
+
+<%- include('../partials/footer') %>

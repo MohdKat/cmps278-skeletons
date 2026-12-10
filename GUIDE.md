@@ -16,6 +16,7 @@ Both folders hold the same five names. **`labs/X` is always the answer to `test-
 | `03-mysql-crud` | 01 on MySQL | Lab 10 |
 | `04-cookies-sessions` | Cookie preference, login and logout, per-user list, one-time messages | The practice set |
 | `05-json-api-ajax` | JSON API on a file, with a page using fetch and one using jQuery | Labs 6 and 7 |
+| `06-booking-mongo` | Booking app: map, AJAX, total, cookie, staff CRUD with locked past bookings (labs/ only, follow its `STEPS.md`) | **The Padel past final** |
 
 There are three ways to use it. Pick the one that matches what you're doing:
 - **"How do I do X?"** → the lookup index (section 2)
@@ -53,6 +54,13 @@ There are three ways to use it. Pick the one that matches what you're doing:
 | the same with jQuery | `labs/05` | `public/app-jquery.js` |
 | build HTML from JavaScript | `labs/05` | `render()` in `public/app.js` |
 | know which button was clicked | `labs/05` | `data-id` and `this.getAttribute(...)` |
+| a map with clickable markers | `labs/06` | `showMap()` in `public/booking.js` (Google Maps version at its bottom) |
+| AJAX that builds checkboxes, some disabled | `labs/06` | `loadArea()` + `renderCourts()` |
+| a live total in the page | `labs/06` | `updateTotal()` |
+| compute the price on the server | `labs/06` | `slotPrice()` + STEP 7 |
+| lock past records (no edit, no delete) | `labs/06` | `isPast(r)` + the 403s in STEP 8 |
+| remember a visitor without a login | `labs/06` | the `clientName` cookie, STEP 3 |
+| records that belong to a user | this guide | section 8, "Owners" |
 
 In VS Code, **Ctrl+P** opens a file by typing part of its name. **Ctrl+F** inside it finds the text in the right-hand column.
 
@@ -140,3 +148,27 @@ In VS Code, **Ctrl+P** opens a file by typing part of its name. **Ctrl+F** insid
 | `git add . && git commit -m "message" && git push` | save to GitHub |
 
 Never commit `node_modules`, uploaded photos or your database string. The `.gitignore` handles the first two.
+
+## 8. Owners: records that belong to a user
+
+The rule is the same as `activities.pet_id` in Lab 10: **the child stores its parent's id.**
+
+**Option A, a name from the session** (simplest; needs `express-session` + `requireLogin` from `labs/04`):
+
+```js
+// MongoDB: add  owner: String  to the model
+await Item.create(Object.assign(fields(req.body), { owner: req.session.username }));        // create: stamp it
+const items = await Item.find({ owner: req.session.username });                              // list: only mine
+const item = await Item.findOne({ _id: req.params.id, owner: req.session.username });       // one: only if mine
+```
+
+```sql
+-- MySQL: ALTER TABLE items ADD owner VARCHAR(20) NOT NULL;
+INSERT INTO items (..., owner) VALUES (..., ?)          -- [..., req.session.username]
+SELECT * FROM items WHERE owner = ?                     -- [req.session.username]
+SELECT * FROM items WHERE id = ? AND owner = ?          -- [req.params.id, req.session.username]
+```
+
+**Option B, a `users` table/collection** (when users have more data: a password, an e-mail): each item stores `user_id` (MySQL: `FOREIGN KEY (user_id) REFERENCES users(id)`; MongoDB: `userId: mongoose.Schema.Types.ObjectId`), and every query adds `WHERE user_id = ?` / `{ userId: req.session.userId }`.
+
+Not found **or not yours** → the same 404, so nobody can probe for other people's ids.

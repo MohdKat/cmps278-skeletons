@@ -3,7 +3,8 @@
 ```
 labs/             the answers: complete, working apps (your open-book reference)
 test-templates/   the same apps with the routes emptied (practice)
-GUIDE.md          how to use both without getting lost: start here
+examples/         full worked solutions (padel-mysql: the Padel past final on MySQL)
+GUIDE.md          how to use all of it without getting lost: start here
 ```
 
 | Name (in both folders) | What it is | Closest to |
@@ -13,6 +14,7 @@ GUIDE.md          how to use both without getting lost: start here
 | `03-mysql-crud` | The same app on MySQL (mysql2, `?` placeholders) | Lab 10 |
 | `04-cookies-sessions` | Cookie preference, session login/logout, a per-user list, one-time messages | The practice set |
 | `05-json-api-ajax` | An Express JSON API on a file (fs), with pages using fetch and jQuery | Labs 6 and 7 |
+| `06-booking-mongo` (labs/ only) | **Exam-style booking app**: map → AJAX options → total → save → cookie "welcome back" → staff CRUD with past ones locked. Every section marked `STEP n`; read its `STEPS.md` | **The Padel past final** and exams like it |
 
 ## Running one
 

@@ -1,0 +1,25 @@
+<%- include('../partials/header', { pageTitle: 'Edit reservation ' + r.id }) %>
+
+<section class="panel">
+  <h1>Edit reservation <%= r.id %></h1>
+  <p class="meta"><%= r.reservation_date %> ·
+    <% r.details.forEach(function (d, i) { %><%= i > 0 ? ', ' : '' %><%= d.location %> <%= d.slot %><% }); %>
+  </p>
+
+  <% if (errors.length > 0) { %>
+    <ul class="errors">
+      <% errors.forEach(function (e) { %><li><%= e %></li><% }); %>
+    </ul>
+  <% } %>
+
+  <form method="POST" action="/admin/reservations/<%= r.id %>/edit" class="form">
+    <label for="client_name">Client name</label>
+    <input id="client_name" name="client_name" value="<%= old.client_name %>">
+    <label for="persons">Persons (the total is recalculated)</label>
+    <input id="persons" name="persons" type="number" min="1" max="8" value="<%= old.persons %>">
+    <button class="btn">Save</button>
+  </form>
+  <p><a href="/admin/reservations/<%= r.id %>">Cancel</a></p>
+</section>
+
+<%- include('../partials/footer') %>
